@@ -5,10 +5,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import earcut from 'earcut';
 import {GLB,normalsOf,ribbon} from './lib/guyuan-geometry.mjs';
+import {buildSchoolFrontage} from './lib/school-frontage.mjs';
 
 const ROOT=path.resolve(import.meta.dirname,'..'),OUT=path.join(ROOT,'public/city');
 const spec=JSON.parse(fs.readFileSync(path.join(ROOT,'data/landmarks/xueyuan-corridor.json'),'utf8'));
 const city=JSON.parse(fs.readFileSync(path.join(OUT,'city.json'),'utf8'));
+const schoolSpec=JSON.parse(fs.readFileSync(path.join(ROOT,'data/landmarks/no1-high-frontage.json'),'utf8'));
+const bespokeSchoolIds=new Set(schoolSpec.buildings.map(b=>b.sourceId));
 const glb=new GLB(OUT),buckets=new Map();
 const materials={};
 for(const [name,color,rough,metal] of [
@@ -61,6 +64,7 @@ function block(role,x,z,w,d,y,h){
 
 let triangles=0;
 for(const building of spec.buildings){
+ if(bespokeSchoolIds.has(building.sourceId))continue;
  const rings=building.rings.map((r,i)=>orient(r,i===0));
  const cx=rings[0].reduce((s,p)=>s+p[0],0)/rings[0].length,cz=rings[0].reduce((s,p)=>s+p[1],0)/rings[0].length;
  const {height:h,floors,profile}=building;
@@ -145,6 +149,7 @@ for(const change of spec.roadWidths){
  }
 }
 
+const school=buildSchoolFrontage({spec:schoolSpec,corridor:spec,out:OUT,glb,materials,append,face,roof,orient});
 for(const b of buckets.values()){
  triangles+=b.indices.length/3;
  glb.addMeshNode(`detail_block_${b.gx}_${b.gz}_${b.role}`,materials[b.role],b);
@@ -167,12 +172,18 @@ for(const m of landmarks){
  const point=m.id==='gym_gov'?[-3055.7,-526.06]:m.id==='no1_high'?[-629.74,2058.76]:m.arrival;
  const p=nearestRoad(point);m.arrival=[p.x,p.z];m.yaw=p.yaw;
  m.arrivalNote='Source-road projection near panorama survey point; not a surveyed gate.';
+ if(m.id==='no1_high'){
+  const a=nearestRoad(schoolSpec.gate.arrival);m.arrival=[a.x,a.z];
+  m.yaw=Math.atan2(schoolSpec.gate.tangent[1],-schoolSpec.gate.tangent[0]);
+  m.arrivalNote='On existing entrance road, facing the photo-guided north gate; dimensions and alignment estimated.';
+ }
 }
 const start=nearestRoad([-3244.76,-222.33]);
 const manifest={schemaVersion:1,asset:'landmark-detail.glb',district:spec.id,
  replacedMeshPrefixes:landmarks.map(m=>'landmark_'+m.id),baseBuildingIds:spec.baseBuildingIds,
  roadWidths:spec.roadWidths,landmarks,
  collisionFootprints:spec.buildings.map(b=>({id:b.id,rings:b.rings})),
+ barriers:school.barriers,schoolFrontage:school.schoolFrontage,
  terrain:{url:'/city/terrain-xueyuan.json'},
  spawn:{x:start.x,z:start.z,yaw:start.yaw,road:'学院路 / 北京路'},
  reconstruction:{buildings:spec.buildings.length,triangles,drawMeshes:buckets.size,sourceRelease:spec.source.release,

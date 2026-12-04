@@ -21,6 +21,10 @@ export function createPersonalCity(o:Options){
  district.querySelector('[data-district-count]')!.textContent=`${world.detailManifest?.collisionFootprints.length??0} 个开放数据建筑轮廓；楼高与未见立面仍为估算。包含学院路及北京路连接走廊。`;
  const credits=document.createElement('p');credits.innerHTML='<small>轮廓来源：© OpenStreetMap contributors / Overture Maps Foundation；Shi et al., East Asian Buildings（CC BY 4.0）。已筛选、裁剪及估算楼高。<a href="https://doi.org/10.5281/zenodo.8174931" target="_blank" rel="noopener noreferrer">数据来源</a></small>';district.append(credits);
  host.querySelector('.personal-content')!.prepend(district);
+ if(world.detailManifest?.schoolFrontage){
+  const school=document.createElement('section');school.innerHTML='<h3>固原一中 · 北门样板</h3><p>校门、沿街围栏及两栋临街楼已按街景细化。入口在漫游中开放；影像年代、精确尺寸和未见立面仍待核实。</p><button data-school-view>查看一中北门细节</button>';
+  district.append(school);
+ }
  const panel=host.querySelector<HTMLElement>('#personal-panel')!,list=host.querySelector<HTMLElement>('#personal-places')!,routeList=host.querySelector<HTMLElement>('#personal-route')!,status=host.querySelector<HTMLElement>('#personal-status')!;
  function say(s:string){status.textContent=s;o.toast(s);}
  function persist(){try{localStorage.setItem(PERSONAL_KEY,JSON.stringify(state));return true;}catch{say('浏览器存储空间不足或不可用，请导出个人备份');return false;}}
@@ -51,6 +55,7 @@ export function createPersonalCity(o:Options){
   const id=b.dataset.map??b.dataset.view??b.dataset.addRoute??b.dataset.delete,p=state.places.find(p=>p.id===id);
   if(b.id==='personal-open')toggle(!open);
   if(b.dataset.district){const m=world.data.landmarks.find(m=>m.id===b.dataset.district);if(m){toggle(false);world.travel(m);world.setLightMode('day');say('已到达'+m.name+'周边道路');}}
+  if(b.hasAttribute('data-school-view')){const m=world.data.landmarks.find(m=>m.id==='no1_high'),view=world.detailManifest?.schoolFrontage?.view;if(m&&view){toggle(false);world.travel(m);world.setLightMode('day');world.enterPhoto(m);const [x,y,z]=view.focus;world.observer.begin({x,y,z},view.distance,view.angle,view.elevation);world.cull();}}
   if(b.hasAttribute('data-district-tour')){const ids=['gym_gov','normal_univ','no1_high'];state.route=ids.flatMap(id=>{const m=world.data.landmarks.find(m=>m.id===id);return m?[capture(m,'学院路—北京路更新区；开放轮廓、估算楼高，非完整测绘复原')]:[];});state.routeIndex=0;persist();render();say('沿线三站已载入，可导航或逐站观景');}
   if(b.hasAttribute('data-close'))toggle(false);
   if(b.hasAttribute('data-capture'))capture();

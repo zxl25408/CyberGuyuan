@@ -61,3 +61,9 @@ npm run city:smoke
 
 本轮为 394 个轮廓的结构模型更新，未测得真实楼高，也未完成所有单栋立面与校园内部复刻。[详细范围、验证与回滚](docs/landmarks/xueyuan-2026-12-04.md)。
 
+# 固原一中北门细化（2026-12-04）
+
+打开游戏后按 **N → 查看一中北门细节**，或选“前往固原一中更新区”后开车穿过入口。更新包含两栋临街楼的分色立面、窗洞/窗框、灰色檐带、深色玻璃端面和沿街围栏。围栏有对应碰撞，门洞在漫游中开放。实际学校当前通行状态不由此表示。
+
+参数与依据分别在 `data/landmarks/no1-high-frontage.json`、`no1-high-evidence.json`；离线构建仍为 `npm run city:xueyuan`。新增实机检查 `node scripts/school-frontage-smoke.mjs`。照片只作本地参照，尺寸和未见立面仍为估算，详见 `docs/landmarks/no1-high-frontage-2026-12-04.md`。更新前版本为 `69608ae6109d609573c9cb13f495056505aa430a`，可通过 Git 历史恢复。
+

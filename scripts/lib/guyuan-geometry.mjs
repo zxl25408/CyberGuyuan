@@ -18,6 +18,12 @@ export class GLB {
       baseColorFactor: [...base.slice(0,3),base[3]??1], roughnessFactor: rough, metallicFactor: metal}});
     return i;
   }
+  /** External, locally authored texture. Keep image bytes out of geometry buffers. */
+  texture(uri) {
+    this.json.images??=[];this.json.textures??=[];this.json.samplers??=[{magFilter:9729,minFilter:9987,wrapS:10497,wrapT:10497}];
+    const source=this.json.images.push({uri})-1;
+    return this.json.textures.push({source,sampler:0})-1;
+  }
   #view(data, target) {
     const pad = (4 - (this.binLen % 4)) % 4;
     if (pad) { this.bins.push(Buffer.alloc(pad)); this.binLen += pad; }

@@ -1,4 +1,4 @@
-import type {CityData,Landmark,V2} from './city-types.ts';
+import type {CityBarrier,CityData,Landmark,V2} from './city-types.ts';
 
 export type DetailLandmark=Landmark & {
  photoDistance?:number;photoTargetHeight?:number;photoElevation?:number;photoAngle?:number;
@@ -12,6 +12,10 @@ export type LandmarkDetailManifest={
  terrain:{url:string};
  roadWidths?:{id:string;width:number}[];
  spawn?:CityData['spawn'];
+ barriers?:CityBarrier[];
+ schoolFrontage?:{id:string;gate:{center:V2;tangent:V2;opening:number;arrival:V2;name:string};
+  view:{focus:[number,number,number];distance:number;angle:number;elevation:number};
+  vegetationExclusions:V2[][];limitations:string[]};
 };
 
 /** Returns the exact same triangulated height as the exported terrain surface.
@@ -45,6 +49,7 @@ export async function loadLandmarkDetails(data:CityData):Promise<{
  const replaced=new Set(manifest.baseBuildingIds);
  data.buildings=data.buildings.filter(b=>!replaced.has((b as typeof b&{id?:string}).id??''));
  for(const footprint of manifest.collisionFootprints)data.buildings.push({...footprint,height:1,style:'landmark-detail'});
+ data.barriers=[...(data.barriers??[]),...(manifest.barriers??[])];
  for(const change of manifest.roadWidths??[]){const road=data.roads.find(r=>r.id===change.id);if(road&&Number.isFinite(change.width)&&change.width>=3&&change.width<=30)road.width=change.width;}
  if(manifest.spawn)data.spawn={...manifest.spawn};
  for(const landmark of manifest.landmarks){

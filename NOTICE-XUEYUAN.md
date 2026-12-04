@@ -9,3 +9,9 @@
 本项目的修改：限定走廊筛选、米制投影、道路占用裁剪、轮廓顶点取两位小数、估算楼高和立面类型、生成 glTF 网格。开放轮廓并不代表实测轮高、逐栋用途或当前外观。每项源许可保持有效，不将这些第三方数据改授为项目代码许可。
 
 百度地图的地点、路线和全景用于本地核对。全景原图没有作为项目贴图或公开资产再分发。
+
+## 固原一中北门专项补充
+
+`data/landmarks/no1-high-evidence.json` 记录百度官方地点/全景 API 的入口信息、影像请求参数和观察；原始影像仅在 `local-only/` 参照，没有作为图片资产发布。`public/city/textures/no1-high/` 的六张材质由 `scripts/lib/school-materials.mjs` 独立生成，不含百度图像像素。
+
+研究路线参考 Wenzhao Tang 等人的 [Texture2LoD3](https://wenzhaotang.github.io/Texture2LoD3/)（CVPRW 2025）；本仓库未复制其代码或样例影像，未声称完成自动摄影测量。两栋建筑轮廓仍使用上述已署名的 Overture / East Asian Buildings 来源；楼高、颜色、窗格和围栏尺寸是影像参照估计。

@@ -1,0 +1,194 @@
+{
+  "date": "2026-12-04",
+  "status": "photo-guided north frontage sample; dimensions and hidden elevations estimated",
+  "baselineCommit": "69608ae6109d609573c9cb13f495056505aa430a",
+  "unitTests": {
+    "total": 231,
+    "passed": 214,
+    "failed": 0,
+    "skippedArchivedRegion": 17
+  },
+  "productionBuild": "passed TypeScript and Vite; existing large bundle warning",
+  "assets": {
+    "wholeDetailBytes": 14066280,
+    "wholeDetailTriangles": 183827,
+    "wholeDetailMeshes": 130,
+    "schoolTriangles": 36904,
+    "schoolDrawMeshes": 14,
+    "schoolTextureBytes": 236965,
+    "schoolTextureCount": 6,
+    "textureDimensions": [
+      512,
+      512
+    ],
+    "uniqueTextureRGBA8MipEstimateBytes": 8388608,
+    "note": "School roof triangles reuse corridor roof buckets; texture memory is an estimate, not a GPU measurement"
+  },
+  "browser": {
+    "materials": [
+      {
+        "name": "xueyuan-school-wall",
+        "textures": [
+          {
+            "url": "data:/city/textures/no1-high/tile-albedo.png",
+            "ready": true
+          },
+          {
+            "url": "data:/city/textures/no1-high/tile-orm.png",
+            "ready": true
+          },
+          {
+            "url": "data:/city/textures/no1-high/tile-orm.png",
+            "ready": true
+          },
+          {
+            "url": "data:/city/textures/no1-high/tile-normal.png",
+            "ready": true
+          }
+        ]
+      },
+      {
+        "name": "xueyuan-school-stone",
+        "textures": []
+      },
+      {
+        "name": "xueyuan-school-glass",
+        "textures": []
+      },
+      {
+        "name": "xueyuan-school-frame",
+        "textures": []
+      },
+      {
+        "name": "xueyuan-school-band",
+        "textures": []
+      },
+      {
+        "name": "xueyuan-school-glass-alt",
+        "textures": []
+      },
+      {
+        "name": "xueyuan-school-paving",
+        "textures": [
+          {
+            "url": "data:/city/textures/no1-high/paving-albedo.png",
+            "ready": true
+          },
+          {
+            "url": "data:/city/textures/no1-high/paving-orm.png",
+            "ready": true
+          },
+          {
+            "url": "data:/city/textures/no1-high/paving-orm.png",
+            "ready": true
+          },
+          {
+            "url": "data:/city/textures/no1-high/paving-normal.png",
+            "ready": true
+          }
+        ]
+      },
+      {
+        "name": "xueyuan-school-rail",
+        "textures": []
+      },
+      {
+        "name": "xueyuan-school-hedge",
+        "textures": []
+      }
+    ],
+    "viewSide": -75.81387601924905,
+    "drive": {
+      "x": -625.0219681020949,
+      "z": 2049.097014429169,
+      "distance": 28.487650997758426,
+      "blocked": false
+    },
+    "fenceStop": {
+      "insideDistance": -2.8251976103157066,
+      "position": [
+        -603.5261666660623,
+        2073.8994832313692
+      ]
+    },
+    "errors": [],
+    "consoleErrors": [
+      "BJS - [22:57:18]: You're trying to reuse a post process not defined as reusable.",
+      "BJS - [22:57:18]: You're trying to reuse a post process not defined as reusable.",
+      "BJS - [22:57:18]: You're trying to reuse a post process not defined as reusable.",
+      "BJS - [22:57:18]: You're trying to reuse a post process not defined as reusable.",
+      "BJS - [22:57:18]: You're trying to reuse a post process not defined as reusable."
+    ],
+    "scope": "north gate passage, physical fence stop, texture loading, four views; no full-route autopilot certification"
+  },
+  "corridorRegression": {
+    "startup": {
+      "buildings": 394,
+      "spawnBlocked": false,
+      "light": "day",
+      "detailMeshes": 130
+    },
+    "roadAlignment": {
+      "hit": true,
+      "mesh": "roads_-5_0_asphalt",
+      "point": [
+        -3240.224205941241,
+        0.10000000149010191,
+        -223.8354493321142
+      ]
+    },
+    "manualDistance": 17.76705739171085,
+    "errors": []
+  },
+  "visualReview": {
+    "views": [
+      "north-gate.png",
+      "west-facade.png",
+      "east-facade.png",
+      "frontage-aerial.png",
+      "through-gate.png",
+      "fence-stop.png"
+    ],
+    "matchedFeatures": [
+      "Pale piers and metal fence at north entrance",
+      "No invented entrance arch",
+      "West glazed end with light mullions and grey parapet band",
+      "East pale wall and repeated light window frames"
+    ],
+    "limitations": [
+      "Estimated footprint associations and proportions",
+      "Ground floor vegetation partly occludes references",
+      "Campus interiors and distant generic buildings remain unfinished",
+      "Low-poly authored materials, not photo scanning"
+    ],
+    "shadowComparison": "Disabling shadows removed diagonal acne; removing normal maps did not. Bias .001 and normalBias .5 (aerial 1.2) substantially removed stripes in reviewed views."
+  },
+  "notCertified": [
+    "photorealism",
+    "survey accuracy",
+    "current real campus access",
+    "complete campus",
+    "full-route autopilot",
+    "sustained frame rate"
+  ],
+  "sha256": {
+    "data/landmarks/no1-high-frontage.json": "6711a23c431d33ac8afd70435aecdb1b3e9064cebee44fc93ef09fe0af2c0a63",
+    "data/landmarks/no1-high-evidence.json": "303badd159b233795444a6cbdcde985f4e26052ae96ffa7f5c68949519478bbc",
+    "public/city/landmark-detail.glb": "ec4fe440a90d4b411756324dfe245eb418789937e0453375287f0f1159a5abcb",
+    "public/city/landmark-detail.json": "a0bce52e96b5c4eb5eca0370d4207b14b9462e61db79aa8de8a96704b614eee8",
+    "scripts/build_xueyuan.mjs": "561369cc2eaa7c6d834549dcf0ed53d051797bd745cf1e1ccbc4c91f6cef8fe9",
+    "scripts/lib/guyuan-geometry.mjs": "1d0e7fd5c7be0d380ceb52203a19535aca9d41aa62dbb9a89b083c149730b164",
+    "scripts/lib/school-frontage.mjs": "12ca54f2a59f5686d8d9a895890a30d42568eef9b22ff549b16c4e4d4f61e7a9",
+    "scripts/lib/school-materials.mjs": "b8b6e798ce555d98b6538b4484cdd75ca29f82ffb7d6c58111c5f02e71e89d59",
+    "src/driving.ts": "b949c0e97667cc413eeeb0886309acff1d763ea12a0011e11a01cd6d311b5ff1",
+    "src/city-world.ts": "6809738cd2088ff0ec96bc0e5c180950d036aeb8159c3ebf01fc33eaa04e3b89",
+    "src/landmark-details.ts": "a516809a6c5532bf11df1bc8f452648540fe9e374f105b4805d504aa1d7de19f",
+    "scripts/school-frontage-smoke.mjs": "faa10b11d0aed7f28aa5a3f8323ddf07b4e828eca707e7c5f574b71c130ca840",
+    "public/city/textures/no1-high/paving-albedo.png": "990f668a1360eae9951aef817db3c01054e72817f886f4f5e7f7a8338ae91df7",
+    "public/city/textures/no1-high/paving-normal.png": "f5f00a39f8640ebb97e3b0da41753604296867a5858777d85af8f19c4bf8ed5c",
+    "public/city/textures/no1-high/paving-orm.png": "db859321a91baeefe966c99a282521ea53ec0958c98936a9836ff39021748c70",
+    "public/city/textures/no1-high/tile-albedo.png": "472a8e031e7935dc632b927ab120b29a40972f7752b3f461878473d1c1ab481f",
+    "public/city/textures/no1-high/tile-normal.png": "33e92f86a1397616337adad634adf7548c7321b910de6dbb0fab89bd6e98369d",
+    "public/city/textures/no1-high/tile-orm.png": "4d7d51b03248f068bb0dde0aa43fca26fb22f2359d10d6406390e0ac48012a9b"
+  }
+}

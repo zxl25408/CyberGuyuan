@@ -13,3 +13,5 @@
 个人笔记、收藏、照片、路线与位置在浏览器中保存，不能提交到仓库。运行和恢复说明见 `UPGRADE.md`。
 
 学院路走廊已接入 `data/landmarks/xueyuan-corridor.json`（394 个 Overture 轮廓，楼高均属估算）。更新入口为 `npm run city:xueyuan`，不要用旧 infill 流程覆盖本区证据。详情、来源及验收边界见 `docs/landmarks/xueyuan-2026-12-04.md`。`scripts/lib/guyuan-geometry.mjs` 必须将游戏北向烘焙为 glTF -Z，以匹配加载器的 Z 反射；改变坐标后必须跑实机世界坐标检查。
+
+固原一中北门的专项覆盖参数与影像观察分别在 `data/landmarks/no1-high-frontage.json`、`no1-high-evidence.json`，覆盖两栋楼的估算楼高和立面。沿街围栏使用 `landmark-detail.json.barriers`，必须优先于道路豁免检查；不要把整条门洞加入碰撞。模型与材质由 `scripts/lib/school-frontage.mjs`、`school-materials.mjs` 构建。实机检查新增 `node scripts/school-frontage-smoke.mjs`；专项验证见 `no1-high-validation.json`，上一轮 xueyuan 验证记录属于历史资产。

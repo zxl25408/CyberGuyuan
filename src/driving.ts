@@ -1,4 +1,4 @@
-import type {CityData,V2,Road} from './city-types.ts';
+import type {CityBarrier,CityData,V2,Road} from './city-types.ts';
 export type CarState={x:number;z:number;yaw:number;speed:number;steer:number;distance:number};
 export const clamp=(n:number,a:number,b:number)=>Math.max(a,Math.min(b,n));
 /** Keyboard driving gets a gentler speed-dependent wheel command; autopilot keeps its calibrated controls. */
@@ -18,18 +18,33 @@ export function closest(x:number,z:number,a:V2,b:V2){const dx=b[0]-a[0],dz=b[1]-
 export function inRing(x:number,z:number,ring:V2[]){let yes=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])yes=!yes;}return yes;}
 type Segment={a:V2;b:V2;road:Road};
 export class CityCollision{
- cells=new Map<string,Segment[]>();bCells=new Map<string,V2[][]>();size=90;
+ cells=new Map<string,Segment[]>();bCells=new Map<string,V2[][][]>();size=90;
+ barrierCells=new Map<string,CityBarrier[]>();
  constructor(public data:CityData){
+  for(const b of data.barriers??[]){
+   // Expand the spatial index by the same clearance used in blocked(), including cell edges.
+   const margin=b.width/2+1.15;
+   for(let x=Math.floor((Math.min(b.a[0],b.b[0])-margin)/this.size);x<=Math.floor((Math.max(b.a[0],b.b[0])+margin)/this.size);x++)
+    for(let z=Math.floor((Math.min(b.a[1],b.b[1])-margin)/this.size);z<=Math.floor((Math.max(b.a[1],b.b[1])+margin)/this.size);z++){
+     const key=x+','+z,list=this.barrierCells.get(key)??[];list.push(b);this.barrierCells.set(key,list);
+    }
+  }
   for(const road of data.roads)for(let i=1;i<road.points.length;i++){
    const a=road.points[i-1],b=road.points[i];const seg={a,b,road};
    for(let x=Math.floor(Math.min(a[0],b[0])/this.size)-1;x<=Math.floor(Math.max(a[0],b[0])/this.size)+1;x++)for(let z=Math.floor(Math.min(a[1],b[1])/this.size)-1;z<=Math.floor(Math.max(a[1],b[1])/this.size)+1;z++){const key=x+','+z;const q=this.cells.get(key)??[];q.push(seg);this.cells.set(key,q);}
   }
-  for(const b of data.buildings){const ring=b.rings[0];const xs=ring.map(p=>p[0]),zs=ring.map(p=>p[1]);for(let x=Math.floor(Math.min(...xs)/this.size);x<=Math.floor(Math.max(...xs)/this.size);x++)for(let z=Math.floor(Math.min(...zs)/this.size);z<=Math.floor(Math.max(...zs)/this.size);z++){const key=x+','+z;const q=this.bCells.get(key)??[];q.push(ring);this.bCells.set(key,q);}}
+  for(const b of data.buildings){const ring=b.rings[0];const xs=ring.map(p=>p[0]),zs=ring.map(p=>p[1]);for(let x=Math.floor(Math.min(...xs)/this.size);x<=Math.floor(Math.max(...xs)/this.size);x++)for(let z=Math.floor(Math.min(...zs)/this.size);z<=Math.floor(Math.max(...zs)/this.size);z++){const key=x+','+z;const q=this.bCells.get(key)??[];q.push(b.rings);this.bCells.set(key,q);}}
  }
  nearest(x:number,z:number){let best:{x:number;z:number;d:number;yaw:number;road:Road}|null=null;for(const s of this.cells.get(Math.floor(x/this.size)+','+Math.floor(z/this.size))??[]){const p=closest(x,z,s.a,s.b);if(!best||p.d<best.d)best={...p,yaw:Math.atan2(s.b[0]-s.a[0],s.b[1]-s.a[1]),road:s.road};}return best;}
  blocked(x:number,z:number){
+  // An explicit, rendered fence must stay solid even where source road corridors overlap it.
+  for(const b of this.barrierCells.get(Math.floor(x/this.size)+','+Math.floor(z/this.size))??[])
+   if(closest(x,z,b.a,b.b).d<b.width/2+1.15)return true;
   const near=this.nearest(x,z);if(near&&near.d<near.road.width/2-.65)return false;
-  for(const r of this.bCells.get(Math.floor(x/this.size)+','+Math.floor(z/this.size))??[]){if(inRing(x,z,r))return true;for(let i=1;i<r.length;i++)if(closest(x,z,r[i-1],r[i]).d<1.15)return true;}
+  for(const rings of this.bCells.get(Math.floor(x/this.size)+','+Math.floor(z/this.size))??[]){
+   if(inRing(x,z,rings[0])&&!rings.slice(1).some(r=>inRing(x,z,r)))return true;
+   for(const r of rings)for(let i=1;i<r.length;i++)if(closest(x,z,r[i-1],r[i]).d<1.15)return true;
+  }
   for(const m of this.data.landmarks)if(!m.detailCollision&&m.height>0&&Math.hypot(x-m.x,z-m.z)<(m.id==='civic'?65:m.id==='tencent'?46:24))return true;
   return !this.data.land.some(p=>inRing(x,z,p[0])&&!p.slice(1).some(r=>inRing(x,z,r)))||this.data.water.some(p=>inRing(x,z,p.rings[0])&&!p.rings.slice(1).some(r=>inRing(x,z,r)));
  }

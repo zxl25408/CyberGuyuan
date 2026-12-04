@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-04",
+  "status": "partial reconstruction with source-alignment checks",
+  "unitTests": {
+    "total": 228,
+    "passed": 211,
+    "failed": 0,
+    "skippedArchivedRegion": 17
+  },
+  "productionBuild": "passed TypeScript and Vite; existing large-chunk warning",
+  "browser": {
+    "startup": {
+      "buildings": 394,
+      "spawnBlocked": false,
+      "light": "day",
+      "detailMeshes": 117
+    },
+    "roadAlignment": {
+      "hit": true,
+      "mesh": "roads_-5_0_asphalt",
+      "point": [
+        -3240.224205941241,
+        0.10000000149010191,
+        -223.8354493321142
+      ]
+    },
+    "manualDistance": 17.76705739171085,
+    "pageErrors": [],
+    "knownConsoleWarnings": "Babylon reusable-postprocess messages when switching render modes",
+    "renderedFootprintBounds": "matched source local X/Z bounds within 0.01m; checks in xueyuan-smoke.mjs"
+  },
+  "notCertified": [
+    "photorealism",
+    "measured heights",
+    "complete campus interiors",
+    "full-route autopilot",
+    "long-duration FPS"
+  ],
+  "sha256": {
+    "data/landmarks/xueyuan-corridor.json": "76c40ad12ebd6486894ee5a836efee588e9d4139c1cdf07ac36986a19e2f084f",
+    "public/city/landmark-detail.glb": "323110103c2caaa2470b5d20e55b154a4e5b8f115f2a1ecf3bc95071664272cb",
+    "public/city/buildings.glb": "5b9f2527fb75d81ef3f0b0a5c993d6b0dec64a13b6abd20ea362e674078019b5",
+    "public/city/roads.glb": "81c70b3267088283116120a9c5b07d7e30123e30bbdafe0db949f85b42e33a77",
+    "public/city/terrain.glb": "867dc943efc7ad8df603fb7cf449ff2024f9bc313aa25c4d01d809014e0dc355",
+    "public/city/landmarks.glb": "8699e2aaf193a4182f02559a018fc2f674f615b843f70c63ace81ce31d038616",
+    "scripts/build_xueyuan.mjs": "7b1a2a1f314f05dde4033e3a21f66e879b7dd8120ae7de4a93a591dfbd956ba9",
+    "scripts/lib/guyuan-geometry.mjs": "9f75d42d72110e5b40d9dd74c5681234d8a2b16a03185b00bfb5bab1e9addc01"
+  }
+}

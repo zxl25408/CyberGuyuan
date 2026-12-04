@@ -161,8 +161,9 @@ test('disconnected road graph stops without moving; invalid destinations are rej
 });
 
 const actual=JSON.parse(fs.readFileSync('public/city/city.json','utf8'));
-const hasShenzhenDetails=fs.existsSync('public/city/landmark-detail.json');
-const detail=hasShenzhenDetails?JSON.parse(fs.readFileSync('public/city/landmark-detail.json','utf8')):{baseBuildingIds:[],collisionFootprints:[],landmarks:[]};
+const hasDetails=fs.existsSync('public/city/landmark-detail.json');
+const detail=hasDetails?JSON.parse(fs.readFileSync('public/city/landmark-detail.json','utf8')):{baseBuildingIds:[],collisionFootprints:[],landmarks:[]};
+const hasShenzhenDetails=actual.meta.originWGS84?.[0]===114.025&&detail.landmarks.some((m:{id:string})=>m.id==='tencent');
 actual.buildings=actual.buildings.filter((b:{id:string})=>!detail.baseBuildingIds.includes(b.id));
 for(const b of detail.collisionFootprints)actual.buildings.push({...b,height:1,style:'detail'});
 for(const m of detail.landmarks) {const index=actual.landmarks.findIndex((p:{id:string})=>p.id===m.id);if(index<0)actual.landmarks.push(m);else actual.landmarks[index]={...actual.landmarks[index],...m};}

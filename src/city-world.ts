@@ -230,7 +230,7 @@ export class DrivingWorld{
   this.vehicleReflections=createVehicleReflections(this.scene,this.car,this.carMeshes,this.camera,()=>this.mirror.renderList??[]);this.scene.onDisposeObservable.addOnce(()=>this.vehicleReflections?.dispose());
   this.flight=new CityFlight(this.scene,this.data,this.groundHeight,this.landmarks,()=>this.audio.explosion());this.scene.onDisposeObservable.addOnce(()=>this.flight?.dispose());
   this.tank=new CityTank(this.scene,this.data,this.groundHeight,()=>this.landmarks,()=>this.audio.explosion());this.scene.onDisposeObservable.addOnce(()=>{this.tank?.dispose();this.rider?.dispose();});
-  this.ready=true;void this.ensureRider();this.car.position.set(this.state.x,.12,this.state.z);this.car.rotation.y=this.state.yaw;this.cameraYaw=this.state.yaw;
+  this.setLightMode('day');this.ready=true;void this.ensureRider();this.car.position.set(this.state.x,.12,this.state.z);this.car.rotation.y=this.state.yaw;this.cameraYaw=this.state.yaw;
   this.camera.position.set(this.state.x-Math.sin(this.state.yaw)*8,3.7,this.state.z-Math.cos(this.state.yaw)*8);this.camera.setTarget(new Vector3(this.state.x,1.1,this.state.z));this.cull();this.vegetation();
  }
  startTraffic(graph:RoadGraph){this.autopilot=new CityAutopilot(graph,this.collision);this.traffic=new CityTraffic(graph,this.trafficSources,this.scene,this.groundHeight,(a,b)=>{const p=graph.nodes[a],q=graph.nodes[b],n=this.collision.nearest((p[0]+q[0])/2,(p[1]+q[1])/2);return !n?.road.oneway||(q[0]-p[0])*Math.sin(n.yaw)+(q[1]-p[1])*Math.cos(n.yaw)>0;});this.traffic.place(this.state.x,this.state.z);this.cull();}

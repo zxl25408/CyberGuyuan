@@ -149,7 +149,7 @@ export function initializeCinematicHud(city?: CityData): void {
   if (controls && pause) pause.append(controls);
   root.querySelector('#map-button')?.setAttribute('aria-label', '城市地图，快捷键 M');
   root.querySelector('#journal-button')?.setAttribute('aria-label', '城市生活，快捷键 J');
-  writeText(subtitle, '深圳湾 · 自由驾驶');
+  writeText(subtitle, '固原 · 自由驾驶');
 
   hud = {
     root, speed, gear, odometer, roadName, roadEnglish, subtitle, meter,
@@ -175,7 +175,7 @@ export function updateCinematicHud(state: CinematicHudState): void {
   const english = ROAD_ENGLISH[state.roadName] ?? '';
   writeText(hud.roadEnglish, english);
   if (hud.roadEnglish.hidden !== !english) hud.roadEnglish.hidden = !english;
-  const district = state.district || '深圳湾';
+  const district = state.district || '固原';
   const areaLabel = district.split(/\s*·\s*/).filter(Boolean).at(-1) || district;
   const mode = state.flight ? '海湾飞行' : state.observer ? '无人机观景' : state.navigation ? '沿途导航' : state.walking?'步行探索':'自由驾驶';
   writeText(hud.subtitle, `${areaLabel} · ${mode}`);

@@ -16,6 +16,11 @@ export function createPersonalCity(o:Options){
  const host=document.createElement('div');host.id='personal-city';
  host.innerHTML=`<button id="personal-open">我的固原 <kbd>N</kbd></button><section id="personal-panel" hidden role="dialog" aria-modal="true" aria-labelledby="personal-title"><header><div><small>GUYUAN / MY PLACES</small><h2 id="personal-title">留住熟悉的街道</h2></div><button data-close>返回城市</button></header><div class="personal-content"><p>当前地图：固原 · OSM 道路与原型建筑。楼高、入口和模型细节仍需实景核实。</p><div class="personal-resume" hidden><p>有上次的游玩位置。恢复时会将车辆安全停在附近道路；飞行和瞬时速度不会恢复。</p><button data-resume>继续上次游玩</button><button data-fresh>从本次位置开始</button></div><div class="personal-row"><label>画质<select id="personal-quality"><option value="low">流畅</option><option value="balanced">均衡</option><option value="high">精细</option></select></label><button data-save>保存当前位置</button><button data-export>导出个人备份</button><label>导入备份<input id="personal-import" type="file" accept=".json"></label></div><h3>固原初体验</h3><p>古雁公园 → 人民公园 → 中心公园 → 西湖公园。沿途可开车、步行或俯瞰，每站说明保存在路线笔记中。</p><button data-tour>载入四站导览</button><h3>收藏与笔记</h3><p>在城市地图中选好地点，或站在想记住的位置，再点收藏。个人内容只保存在当前浏览器，建议导出备份。</p><button data-capture>收藏选中地点 / 当前所在</button><div id="personal-places"></div><h3>我的路线</h3><p>用收藏旁的“加入路线”编排站点；每次导航只前往一站，抵达后再继续。</p><ol id="personal-route"></ol><div class="personal-row"><button data-route-start>导航下一站</button><button data-route-play>逐站观景</button><button data-route-stop>停止观景</button></div><p id="personal-status" role="status"></p></div></section><div class="touch-driving" aria-label="触摸驾驶"><button data-key="KeyA" aria-label="左转">←</button><button data-key="KeyW">前进</button><button data-key="KeyS">刹车</button><button data-key="KeyD" aria-label="右转">→</button><button data-walk>上下车</button></div>`;
  document.body.append(host);
+ const district=document.createElement('section');
+ district.innerHTML='<h3>学院路 · 市政府至固原一中</h3><p data-district-count></p><div class="personal-row"><button data-district="gym_gov">前往市政府更新区</button><button data-district="no1_high">前往固原一中更新区</button><button data-district-tour>载入沿线导览</button></div>';
+ district.querySelector('[data-district-count]')!.textContent=`${world.detailManifest?.collisionFootprints.length??0} 个开放数据建筑轮廓；楼高与未见立面仍为估算。包含学院路及北京路连接走廊。`;
+ const credits=document.createElement('p');credits.innerHTML='<small>轮廓来源：© OpenStreetMap contributors / Overture Maps Foundation；Shi et al., East Asian Buildings（CC BY 4.0）。已筛选、裁剪及估算楼高。<a href="https://doi.org/10.5281/zenodo.8174931" target="_blank" rel="noopener noreferrer">数据来源</a></small>';district.append(credits);
+ host.querySelector('.personal-content')!.prepend(district);
  const panel=host.querySelector<HTMLElement>('#personal-panel')!,list=host.querySelector<HTMLElement>('#personal-places')!,routeList=host.querySelector<HTMLElement>('#personal-route')!,status=host.querySelector<HTMLElement>('#personal-status')!;
  function say(s:string){status.textContent=s;o.toast(s);}
  function persist(){try{localStorage.setItem(PERSONAL_KEY,JSON.stringify(state));return true;}catch{say('浏览器存储空间不足或不可用，请导出个人备份');return false;}}
@@ -45,6 +50,8 @@ export function createPersonalCity(o:Options){
   const b=(e.target as HTMLElement).closest<HTMLButtonElement>('button');if(!b)return;
   const id=b.dataset.map??b.dataset.view??b.dataset.addRoute??b.dataset.delete,p=state.places.find(p=>p.id===id);
   if(b.id==='personal-open')toggle(!open);
+  if(b.dataset.district){const m=world.data.landmarks.find(m=>m.id===b.dataset.district);if(m){toggle(false);world.travel(m);world.setLightMode('day');say('已到达'+m.name+'周边道路');}}
+  if(b.hasAttribute('data-district-tour')){const ids=['gym_gov','normal_univ','no1_high'];state.route=ids.flatMap(id=>{const m=world.data.landmarks.find(m=>m.id===id);return m?[capture(m,'学院路—北京路更新区；开放轮廓、估算楼高，非完整测绘复原')]:[];});state.routeIndex=0;persist();render();say('沿线三站已载入，可导航或逐站观景');}
   if(b.hasAttribute('data-close'))toggle(false);
   if(b.hasAttribute('data-capture'))capture();
   if(b.hasAttribute('data-save')){awaitingResume=false;snapshot();say('当前位置已保存');render();}

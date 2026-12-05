@@ -235,6 +235,74 @@
     "westFacade": "Large dark glazed plane with slender light mullions, off-white frame/parapet and grey horizontal stripe.",
     "eastFacade": "Off-white wall with rows of light window frames and horizontal bands; ground level obscured by trees.",
     "excludedView": "north-+031 is a side-street view with purple-grey buildings; not assigned to the two north-frontage footprints.",
-    "uncertainty": "Historical capture dates unknown; sampled panorama may snap away from the requested location. Footprint/photo association, floor count, dimensions and unseen sides are estimates."
+    "uncertainty": "Historical capture dates unknown; sampled panorama may snap away from the requested location. Footprint/photo association, floor count, dimensions and unseen sides are estimates.",
+    "planting": "Broadleaf trees and low clipped hedges are visible in north--008, north-+000 and north-+015. Registered green broadleaf instances approximate the planted verge; species, individual positions and sizes are not measured."
+  },
+  "supplementaryReview": {
+    "reviewedAt": "2026-12-05",
+    "scope": "fixed north-frontage planting; candidate school imagery screened for later entrance identification",
+    "sources": [
+      {
+        "id": "ccnu-internship-2025",
+        "url": "https://sfl.ccnu.edu.cn/info/1358/14731.htm",
+        "publisher": "Central China Normal University, School of Foreign Languages",
+        "publishedAt": "2025-10-20 17:44",
+        "captureDate": null,
+        "retrievedImages": 8,
+        "reviewedImages": [
+          {
+            "id": "ccnu-00",
+            "sha256": "002ef2e5586c5a774090230d47d643d361390c445d6b4fc0fcb5ff367c9388b4",
+            "dimensions": [
+              606,
+              455
+            ]
+          },
+          {
+            "id": "ccnu-01",
+            "sha256": "0a84a9c04a1dc603a11626ab9581fa8ce8800471a7833cf4537ba63d711a408d",
+            "dimensions": [
+              606,
+              455
+            ]
+          },
+          {
+            "id": "ccnu-05",
+            "sha256": "5873b107f44f980ab88cc174a29c17dbdc46896fe97222fd34894cbb3ececf10",
+            "dimensions": [
+              578,
+              433
+            ]
+          },
+          {
+            "id": "ccnu-07",
+            "sha256": "cfabe72444877fe808d97333f3011ae650264dba575d663392fc541e5f6d3a47",
+            "dimensions": [
+              433,
+              578
+            ]
+          }
+        ],
+        "observations": "Images 00/01 show a large stone-clad entrance with a grey pitched roof, unlike the surveyed metal north gate. Image 05 shows a sports event; 07 includes red-brown and pale campus buildings. Exact entrance/footprint associations are unverified.",
+        "use": "deferred visual reference, not used to replace the north gate or distributed as textures"
+      },
+      {
+        "id": "baidu-school-poi-cover",
+        "url": "https://poi-pic.cdn.bcebos.com/0997ec698ff442aa770595ff34a7749a.jpg",
+        "captureDate": null,
+        "sha256": "a72d3e7bc7fbf55ee94b95ed83f77e8edbaaa2d8e5e23ee0da521e28693ddebe",
+        "dimensions": [
+          460,
+          230
+        ],
+        "observations": "Stone entrance cover reused by multiple entrance POIs. Not proof of the photographed entrance location.",
+        "use": "deferred entrance-identification reference"
+      }
+    ],
+    "thisPass": [
+      "Reuse the three cached street views for presence and approximate distribution of trees and hedges.",
+      "Keep unknown photograph dates and estimated species/positions explicit.",
+      "Do not replace the north metal gate with the unlocated stone entrance."
+    ]
   }
 }

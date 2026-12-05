@@ -114,7 +114,24 @@ export function buildSchoolFrontage({spec,corridor,out,glb,materials,append,face
   for(let u=u0+2;u<u1-2;u+=2.6)cuboid('school-hedge',point(u,-3),2.5,1.15,.05,.55+(Math.sin(u)*.04));
  }
  const modelBounds=[point(-190,-38),point(196,-38),point(196,48),point(-190,48),point(-190,-38)];
+ // Fixed broadleaf placeholders follow the observed planted verge. Exact trees
+ // are not surveyed; leave the gate sightline clear and reuse runtime LOD assets.
+ const trees=[];
+ if(spec.planting){
+  const p=spec.planting;
+  for(const band of p.bands){
+   if(![band.from,band.to,band.offset,band.spacing].every(Number.isFinite)||band.spacing<6||band.to<band.from)throw Error('Invalid school planting band');
+   for(let u=band.from;u<=band.to;u+=band.spacing){
+    if(Math.abs(u)<Math.max(p.gateClearance,gate.opening/2+5))continue;
+    const seed=Math.abs(Math.sin(u*1.137)),scale=p.scaleRange[0]+seed*(p.scaleRange[1]-p.scaleRange[0]);
+    const [x,z]=point(u,band.offset+Math.sin(u*.37)*.6);
+    trees.push([x,z,0,scale,seed*Math.PI*2]);
+    if(trees.length>40)throw Error('School planting exceeds 40-tree budget');
+   }
+  }
+ }
  return {barriers,schoolFrontage:{id:spec.id,gate:{...gate,tangent:t},buildingSourceIds:spec.buildings.map(b=>b.sourceId),
   view:{focus:[gate.center[0],4.5,gate.center[1]],distance:76,angle:Math.atan2(-n[0],n[1]),elevation:.07},
+  ...(spec.planting?{planting:{trees,basis:spec.planting.basis,references:spec.planting.references}}:{}),
   vegetationExclusions:[modelBounds],limitations:spec.limitations}};
 }

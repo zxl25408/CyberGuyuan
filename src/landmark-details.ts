@@ -15,7 +15,8 @@ export type LandmarkDetailManifest={
  barriers?:CityBarrier[];
  schoolFrontage?:{id:string;gate:{center:V2;tangent:V2;opening:number;arrival:V2;name:string};
   view:{focus:[number,number,number];distance:number;angle:number;elevation:number};
-  vegetationExclusions:V2[][];limitations:string[]};
+  vegetationExclusions:V2[][];limitations:string[];
+  planting?:{trees:[number,number,number,number,number][];basis:string;references:string[]}};
 };
 
 /** Returns the exact same triangulated height as the exported terrain surface.

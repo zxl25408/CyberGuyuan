@@ -1,7 +1,7 @@
 import {chromium} from 'playwright';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const out='artifacts/school-frontage';await fs.mkdir(out,{recursive:true});
+const out=process.env.SCHOOL_SMOKE_OUT||'artifacts/school-frontage';await fs.mkdir(out,{recursive:true});
 const browser=await chromium.launch({headless:true,channel:'msedge'});
 const page=await browser.newPage({viewport:{width:1600,height:1000}}),errors=[],consoleErrors=[];
 page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')consoleErrors.push(m.text().slice(0,300));});
@@ -10,6 +10,10 @@ try{
  await page.waitForFunction(()=>window.__SHENCHENGJI_CITY__?.ready,null,{timeout:180000});
  await page.getByRole('button',{name:/我的固原/}).click();
  await page.getByRole('button',{name:'查看一中北门细节',exact:true}).click();
+ await page.waitForFunction(()=>window.__SHENCHENGJI_CITY__.world.landscape?.ready,null,{timeout:120000});
+ const planting=await page.evaluate(()=>{const w=window.__SHENCHENGJI_CITY__.world;w.landscape.update(w.observer.focus.x,w.observer.focus.z,false,true);return w.landscape.stats.frontage;});
+ assert.equal(planting.generated,27,'All registered school trees should clear roads and collision footprints');
+ assert.ok(planting.visible.near+planting.visible.far>=20,'Registered trees must remain visible inside the random-vegetation exclusion');
  await page.waitForTimeout(2000);await page.screenshot({path:out+'/north-gate.png'});
  const viewSide=await page.evaluate(()=>{const w=window.__SHENCHENGJI_CITY__.world,g=w.detailManifest.schoolFrontage.gate,p=w.camera.position;return (p.x-g.center[0])*g.tangent[1]-(p.z-g.center[1])*g.tangent[0];});
  assert.ok(viewSide< -20,'North-gate preset must view the school from outside');
@@ -40,6 +44,6 @@ try{
  assert.ok(fenceStop.insideDistance> -8,'Vehicle should actually approach the fence');
  await page.screenshot({path:out+'/fence-stop.png'});
  assert.deepEqual(errors,[]);
- const report={materials,viewSide,drive,fenceStop,errors,consoleErrors,scope:'north gate passage, physical fence stop, texture loading, four views; no full-route autopilot certification'};
+ const report={materials,planting,viewSide,drive,fenceStop,errors,consoleErrors,scope:'north gate passage, physical fence stop, texture loading, fixed planting, four views; no full-route autopilot certification'};
  await fs.writeFile(out+'/browser-check.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
 }catch(e){await page.screenshot({path:out+'/failure.png'});console.error({errors,consoleErrors});throw e;}finally{await browser.close();}

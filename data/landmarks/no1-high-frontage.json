@@ -45,6 +45,17 @@
       "references": ["north-+000","north-+008","north-+015"]
     }
   ],
+  "planting": {
+    "basis": "estimated: broadleaf trees are visible in the cached street photographs; positions, heights and species are not surveyed",
+    "model": "existing non-flowering banyan mesh used only as a green broadleaf approximation, not a species identification",
+    "references": ["north--008", "north-+000", "north-+015"],
+    "bands": [
+      {"from": -174, "to": -24, "offset": -8, "spacing": 12},
+      {"from": 24, "to": 184, "offset": -8, "spacing": 12}
+    ],
+    "scaleRange": [0.78, 0.94],
+    "gateClearance": 20
+  },
   "observations": [
     {"kind":"entrance","basis":"reported","source":"Baidu place API entrance POI","note":"North entrance, distinct from northeast entrance; POI is not an as-built survey"},
     {"kind":"facade","basis":"estimated","source":"Baidu official panorama/v2","note":"Model colors matched by visual observation; exposure and capture dates unknown"},

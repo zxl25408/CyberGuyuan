@@ -15,3 +15,7 @@
 学院路走廊已接入 `data/landmarks/xueyuan-corridor.json`（394 个 Overture 轮廓，楼高均属估算）。更新入口为 `npm run city:xueyuan`，不要用旧 infill 流程覆盖本区证据。详情、来源及验收边界见 `docs/landmarks/xueyuan-2026-12-04.md`。`scripts/lib/guyuan-geometry.mjs` 必须将游戏北向烘焙为 glTF -Z，以匹配加载器的 Z 反射；改变坐标后必须跑实机世界坐标检查。
 
 固原一中北门的专项覆盖参数与影像观察分别在 `data/landmarks/no1-high-frontage.json`、`no1-high-evidence.json`，覆盖两栋楼的估算楼高和立面。沿街围栏使用 `landmark-detail.json.barriers`，必须优先于道路豁免检查；不要把整条门洞加入碰撞。模型与材质由 `scripts/lib/school-frontage.mjs`、`school-materials.mjs` 构建。实机检查新增 `node scripts/school-frontage-smoke.mjs`；专项验证见 `no1-high-validation.json`，上一轮 xueyuan 验证记录属于历史资产。
+
+固定沿街绿化来自上述参数的 planting：存在性有照片支持，27 株落点、尺寸和树种为估计。复用现有绿色阔叶树模型与全局 LOD 预算，`CityLandscape.configureFrontage` 接纳通过道路/碰撞检查的实例；其他随机植被仍服从学校排除区。增量验收见 `no1-high-planting-validation.json`。
+
+Claude Code 命令行协作入口为 `scripts/run_claude_task.py`，流程见 `docs/landmarks/claude-workflow.md`。资料员接收短资料包，实现者只返回指定文件的候选补丁，主控串行应用、验收、提交。原始会话和图片留在忽略目录，不把模型估算用量当作服务商账单。旧深圳 skill 中的坐标及历史工具状态不能覆盖本文件。

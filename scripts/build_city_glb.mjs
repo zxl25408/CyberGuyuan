@@ -16,178 +16,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import earcut from 'earcut';
+import {GLB,prism,ribbon,flatPoly,groundQuad,box} from './lib/guyuan-geometry.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public/city');
 const city = JSON.parse(fs.readFileSync(path.join(OUT, 'city.json'), 'utf8'));
-
-/* ---------- minimal GLB writer ---------- */
-class GLB {
-  constructor() {
-    this.json = {asset: {version: '2.0', generator: 'guyuan-city-build'}, scene: 0,
-      scenes: [{nodes: [0]}], nodes: [{mesh: 0}], meshes: [], materials: [],
-      accessors: [], bufferViews: [], buffers: []};
-    this.bins = [];
-    this.binLen = 0;
-  }
-  material(name, base = [1, 1, 1], rough = .8, metal = 0) {
-    const i = this.json.materials.length;
-    this.json.materials.push({name, pbrMetallicRoughness: {
-      baseColorFactor: base, roughnessFactor: rough, metallicFactor: metal}});
-    return i;
-  }
-  #view(data, target) {
-    const pad = (4 - (this.binLen % 4)) % 4;
-    if (pad) { this.bins.push(Buffer.alloc(pad)); this.binLen += pad; }
-    const bv = {buffer: 0, byteOffset: this.binLen, byteLength: data.length};
-    if (target) bv.target = target;
-    this.json.bufferViews.push(bv); this.bins.push(data); this.binLen += data.length;
-    return this.json.bufferViews.length - 1;
-  }
-  mesh(name, mat, {positions, normals, uvs, colors, indices}) {
-    const mi = this.json.meshes.length;
-    const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
-    for (let i = 0; i < positions.length; i += 3) for (let k = 0; k < 3; k++) {
-      if (positions[i + k] < min[k]) min[k] = positions[i + k];
-      if (positions[i + k] > max[k]) max[k] = positions[i + k];
-    }
-    const pr = {attributes: {}, indices: 0, material: mat};
-    pr.attributes.POSITION = this.#view(Buffer.from(new Float32Array(positions).buffer), 34962);
-    this.json.accessors.push({bufferView: pr.attributes.POSITION, componentType: 5126,
-      count: positions.length / 3, type: 'VEC3', min, max});
-    pr.attributes.NORMAL = this.#view(Buffer.from(new Float32Array(normals).buffer), 34962);
-    this.json.accessors.push({bufferView: pr.attributes.NORMAL, componentType: 5126,
-      count: normals.length / 3, type: 'VEC3'});
-    if (uvs) {
-      pr.attributes.TEXCOORD_0 = this.#view(Buffer.from(new Float32Array(uvs).buffer), 34962);
-      this.json.accessors.push({bufferView: pr.attributes.TEXCOORD_0, componentType: 5126,
-        count: uvs.length / 2, type: 'VEC2'});
-    }
-    if (colors) {
-      pr.attributes.COLOR_0 = this.#view(Buffer.from(new Float32Array(colors).buffer), 34962);
-      this.json.accessors.push({bufferView: pr.attributes.COLOR_0, componentType: 5126,
-        count: colors.length / 4, type: 'VEC4'});
-    }
-    pr.indices = this.#view(Buffer.from(new Uint32Array(indices).buffer), 34963);
-    this.json.accessors.push({bufferView: pr.indices, componentType: 5125,
-      count: indices.length, type: 'SCALAR'});
-    this.json.meshes.push({name, primitives: [pr]});
-    return mi;
-  }
-  addMeshNode(name, mat, geom) {
-    const mi = this.mesh(name, mat, geom);
-    this.json.nodes.push({mesh: mi, name});
-    return this.json.nodes.length - 1;
-  }
-  build(name) {
-    // root node children
-    const children = this.json.nodes.slice(1).map((_, i) => i + 1);
-    this.json.scenes[0].nodes = [0];
-    this.json.nodes[0] = {children};
-    this.json.buffers = [{byteLength: this.binLen}];
-    const enc = new TextEncoder();
-    let jsonBuf = enc.encode(JSON.stringify(this.json));
-    const jsonPad = (4 - (jsonBuf.length % 4)) % 4;
-    if (jsonPad) { const b = new Uint8Array(jsonBuf.length + jsonPad).fill(0x20); b.set(jsonBuf); jsonBuf = b; }
-    const bin = Buffer.concat(this.bins);
-    const head = Buffer.alloc(12);
-    head.writeUInt32LE(0x46546C67, 0); head.writeUInt32LE(2, 4); head.writeUInt32LE(12 + 8 + jsonBuf.length + 8 + bin.length, 8);
-    const jh = Buffer.alloc(8); jh.writeUInt32LE(jsonBuf.length, 0); jh.writeUInt32LE(0x4E4F534A, 4);
-    const bh = Buffer.alloc(8); bh.writeUInt32LE(bin.length, 0); bh.writeUInt32LE(0x004E4942, 4);
-    fs.writeFileSync(path.join(OUT, name), Buffer.concat([head, jh, jsonBuf, bh, bin]));
-    console.log(name, (bin.length / 1024).toFixed(0) + 'KiB', this.json.meshes.length, 'meshes');
-  }
-}
-
-/* ---------- geometry helpers ---------- */
-function normalsOf(positions, indices) {
-  const n = new Float32Array(positions.length);
-  for (let i = 0; i < indices.length; i += 3) {
-    const a = indices[i] * 3, b = indices[i + 1] * 3, c = indices[i + 2] * 3;
-    const ux = positions[b] - positions[a], uy = positions[b + 1] - positions[a + 1], uz = positions[b + 2] - positions[a + 2];
-    const vx = positions[c] - positions[a], vy = positions[c + 1] - positions[a + 1], vz = positions[c + 2] - positions[a + 2];
-    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
-    for (const o of [a, b, c]) { n[o] += nx; n[o + 1] += ny; n[o + 2] += nz; }
-  }
-  for (let i = 0; i < n.length; i += 3) {
-    const l = Math.hypot(n[i], n[i + 1], n[i + 2]) || 1;
-    n[i] /= l; n[i + 1] /= l; n[i + 2] /= l;
-  }
-  return n;
-}
-
-/** Extruded prism from outer ring (city.json ring = [[x,z],...]). */
-function prism(ring, height, {wallUVPeriod = 3.3} = {}) {
-  const flat = [];
-  for (const [x, z] of ring) flat.push(x, z);
-  const tri = earcut(flat, null, 2);
-  const positions = [], uvs = [], indices = [];
-  // roof at height, planar UV world/8
-  const roofBase = 0;
-  for (const [x, z] of ring) { positions.push(x, height, z); uvs.push(x / 8, z / 8); }
-  for (let i = 0; i < tri.length; i += 3) indices.push(tri[i], tri[i + 1], tri[i + 2]);
-  // walls: quads per edge, uv = (perimeter distance / period, height / period)
-  let acc = 0;
-  for (let i = 0; i < ring.length - 1; i++) {
-    const [x1, z1] = ring[i], [x2, z2] = ring[i + 1];
-    const len = Math.hypot(x2 - x1, z2 - z1); if (len < 1e-4) continue;
-    const base = positions.length / 3;
-    const u1 = acc / wallUVPeriod, u2 = (acc + len) / wallUVPeriod;
-    positions.push(x1, 0, z1, x2, 0, z2, x2, height, z2, x1, height, z1);
-    uvs.push(u1, 0, u2, 0, u2, height / wallUVPeriod, u1, height / wallUVPeriod);
-    indices.push(base, base + 2, base + 1, base, base + 3, base + 2);
-    acc += len;
-  }
-  return {positions, normals: normalsOf(positions, indices), uvs, indices};
-}
-
-/** Flat ribbon for a road polyline; UV = world/14 per city-road-surface. */
-function ribbon(points, width, y = .10) {
-  const half = width / 2, positions = [], uvs = [], indices = [];
-  const offs = points.map((p, i) => {
-    const prev = points[Math.max(0, i - 1)], next = points[Math.min(points.length - 1, i + 1)];
-    const dx = next[0] - prev[0], dz = next[1] - prev[1], l = Math.hypot(dx, dz) || 1;
-    return [-dz / l * half, dx / l * half];
-  });
-  points.forEach((p, i) => {
-    positions.push(p[0] + offs[i][0], y, p[1] + offs[i][1], p[0] - offs[i][0], y, p[1] - offs[i][1]);
-    uvs.push(p[0] / 14, p[1] / 14, p[0] / 14, p[1] / 14);
-    if (i < points.length - 1) { const b = i * 2; indices.push(b, b + 2, b + 1, b + 1, b + 2, b + 3); }
-  });
-  return {positions, normals: normalsOf(positions, indices), uvs, indices};
-}
-
-/** Flat triangulated polygon at y (green/water), UV world/8. */
-function flatPoly(ring, y) {
-  const flat = []; for (const [x, z] of ring) flat.push(x, z);
-  const tri = earcut(flat, null, 2);
-  const positions = [], uvs = [], indices = [];
-  for (const [x, z] of ring) { positions.push(x, y, z); uvs.push(x / 8, z / 8); }
-  for (let i = 0; i < tri.length; i += 3) indices.push(tri[i], tri[i + 1], tri[i + 2]);
-  return {positions, normals: positions.map((_, i) => (i % 3 === 1 ? 1 : 0)), uvs, indices};
-}
-
-/** Big subdivided ground quad so fog/normal interpolation stays sane. */
-function groundQuad(x0, z0, x1, z1, step = 64, y = 0) {
-  const cols = Math.max(1, Math.ceil((x1 - x0) / step)), rows = Math.max(1, Math.ceil((z1 - z0) / step));
-  const positions = [], uvs = [], indices = [];
-  for (let j = 0; j <= rows; j++) for (let i = 0; i <= cols; i++) {
-    const x = x0 + (x1 - x0) * i / cols, z = z0 + (z1 - z0) * j / rows;
-    positions.push(x, y, z); uvs.push(x / 8, z / 8);
-  }
-  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-    const a = j * (cols + 1) + i, b = a + 1, d = a + cols + 1, c = d + 1;
-    indices.push(a, c, b, a, d, c);
-  }
-  return {positions, normals: positions.map((_, i) => (i % 3 === 1 ? 1 : 0)), uvs, indices};
-}
-
-function box(cx, cz, size, height) {
-  const h = size / 2, ring = [];
-  for (const [x, z] of [[cx - h, cz - h], [cx + h, cz - h], [cx + h, cz + h], [cx - h, cz + h], [cx - h, cz - h]]) ring.push([x, z]);
-  return prism(ring, height);
-}
+const detailPath = path.join(OUT, 'landmark-detail.json');
+const detail = fs.existsSync(detailPath) ? JSON.parse(fs.readFileSync(detailPath, 'utf8')) : null;
+const exclusions = new Set(detail?.baseBuildingIds ?? []);
+const roadWidths = new Map((detail?.roadWidths ?? []).map(r => [r.id, r.width]));
 
 /* ---------- buildings.glb (merged per 640m cell x style) ----------
  * Mesh names follow the engine's culling convention: block_<gx>_<gz>_<style>
@@ -196,7 +33,7 @@ function box(cx, cz, size, height) {
  * Vertex colours are multiplicative in the runtime: per-building wall tint,
  * darkened roofs. */
 {
-  const g = new GLB();
+  const g = new GLB(OUT);
   const mats = {office: g.material('office', [.8, .88, .94], .4, .05),
     residential: g.material('residential', [.95, .92, .86], .72, 0),
     concrete: g.material('concrete', [.72, .7, .64], .84, 0)};
@@ -205,13 +42,14 @@ function box(cx, cz, size, height) {
   // deterministic per-building tint
   const srand = (() => { let s = 42; return () => (s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff; })();
   for (const b of city.buildings) {
+    if (exclusions.has(b.id)) continue;
     const style = (b.style === 'office') ? 'office' : 'residential';
     const ringLen = b.rings[0].length;
     const geom = prism(b.rings[0], b.height);
     // wall tint: warm/cool variation around white; roofs darker grey
     const t = .86 + srand() * .2, warm = (srand() - .5) * .12, cool = (srand() - .5) * .1;
     const wallR = Math.min(1.1, t + warm), wallG = Math.min(1.1, t), wallB = Math.min(1.1, t + cool);
-    const colors = new Float32Array(geom.positions.length);
+    const colors = new Float32Array(geom.positions.length / 3 * 4);
     for (let v = 0; v < geom.positions.length / 3; v++) {
       const roof = v < ringLen, o = v * 4;
       if (roof) { colors[o] = .42; colors[o + 1] = .43; colors[o + 2] = .45; }
@@ -238,12 +76,12 @@ function box(cx, cz, size, height) {
 
 /* ---------- roads.glb (merged per 640m cell, roads_<gx>_<gz>_ naming) ---------- */
 {
-  const g = new GLB();
+  const g = new GLB(OUT);
   const asphalt = g.material('asphalt', [.35, .35, .36], .75, 0);
   const CELL = 640;
   const buckets = new Map();
   for (const r of city.roads) {
-    const geom = ribbon(r.points, r.width);
+    const geom = ribbon(r.points, roadWidths.get(r.id) ?? r.width);
     const cx = r.points.reduce((s, p) => s + p[0], 0) / r.points.length;
     const cz = r.points.reduce((s, p) => s + p[1], 0) / r.points.length;
     const key = Math.floor(cx / CELL) + ',' + Math.floor(cz / CELL);
@@ -263,10 +101,13 @@ function box(cx, cz, size, height) {
   g.build('roads.glb');
 }
 
+// Incremental corridor rebuild must preserve detail assets, navigation and personal sites.
+if (process.argv.includes('--base-only')) process.exit(0);
+
 /* ---------- terrain.glb ---------- */
 {
   const [x0, z0, x1, z1] = city.meta.extent;
-  const g = new GLB();
+  const g = new GLB(OUT);
   g.addMeshNode('terrain_land', g.material('land', [.82, .82, .74], .95, 0), groundQuad(x0 - 200, z0 - 200, x1 + 200, z1 + 200));
   const park = g.material('park', [.55, .68, .42], .95, 0);
   city.green.forEach((p, i) => g.addMeshNode('terrain_park_' + i, park, flatPoly(p.rings[0], .02)));
@@ -277,7 +118,7 @@ function box(cx, cz, size, height) {
 
 /* ---------- landmarks.glb ---------- */
 {
-  const g = new GLB();
+  const g = new GLB(OUT);
   const stone = g.material('stone', [.88, .86, .82], .78, 0);
   for (const m of city.landmarks) {
     if (!(m.height > 0)) continue;
@@ -287,11 +128,13 @@ function box(cx, cz, size, height) {
   g.build('landmarks.glb');
 }
 
+if (process.argv.includes('--geometry-only')) process.exit(0);
+
 /* ---------- empty stubs for Shenzhen-specific coastal meshes ---------- */
 const stubGeom = {positions: [0, -500, 0, 1, -500, 0, 0, -500, 1],
   normals: [0, 1, 0, 0, 1, 0, 0, 1, 0], uvs: [0, 0, 1, 0, 0, 1], indices: [0, 1, 2]};
 for (const name of ['coastal-bridges.glb', 'coastal-shoreline.glb', 'opposite-shore.glb']) {
-  const g = new GLB();
+  const g = new GLB(OUT);
   g.addMeshNode(name.replace('.glb', '') + '_stub', g.material('concrete'), stubGeom);
   g.build(name);
 }
@@ -335,7 +178,7 @@ w('life-sites.json', {sites: [
 ]});
 w('building-signs.json', {schemaVersion: 1, noNewLights: true, signs: []});
 w('landmark-signage.json', {schemaVersion: 1, noNewLights: true, artwork: [], placements: []});
-fs.rmSync(path.join(OUT, 'landmark-detail.json'), {force: true});
+// Keep the authored detail manifest: base generation must not erase reconstruction.
 
 /* ---------- navigation.json: node/edge graph snapped to a 3m grid ---------- */
 {

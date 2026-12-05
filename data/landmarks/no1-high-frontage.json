@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "no1-high-north-frontage",
+  "method": "Photo-guided facade reconstruction inspired by Texture2LoD3; independently authored geometry and materials, no upstream code or photo pixels redistributed",
+  "referenceProject": "https://github.com/WenzhaoTang/Texture2LoD3",
+  "coordinateSystem": "Guyuan local east/north metres; origin WGS84 [106.273,36.020]",
+  "gate": {
+    "name": "宁夏固原第一中学北门",
+    "poiId": "acf4c40b4cd1d1612cfaa74e",
+    "bd09": [106.27682302588322,36.04404978526015],
+    "center": [-629.48,2058.59],
+    "tangent": [0.905,0.425],
+    "opening": 16,
+    "pierHeight": 2.65,
+    "pierWidth": 0.85,
+    "fenceHeight": 1.85,
+    "fenceRuns": [[-182,-8.6],[8.6,190]],
+    "arrival": [-643.5,2087.1],
+    "positionBasis": "reported Baidu entrance POI, approximate BD09 to WGS84 transform; not surveyed",
+    "dimensionBasis": "estimated from north-facing street imagery and existing entrance road; expected position uncertainty 5-15 m",
+    "appearance": "Pale square piers, light metallic vertical railings, low masonry plinth; no entrance arch visible",
+    "simulationState": "open: visible metal leaves parked beside the opening; imagery shows closed gate, current real access unknown"
+  },
+  "buildings": [
+    {
+      "sourceId": "0cec23a3-0a9e-418f-beb6-f850d2f1589a",
+      "label": "北门西侧临街楼",
+      "height": 12.6,
+      "floors": 3,
+      "frontStyle": "curtain-end",
+      "windowPitch": 3.15,
+      "appearance": "Off-white tiled wall, grey parapet stripe, tall dark blue-grey glazed end framed in pale masonry, thin light mullions",
+      "basis": "estimated association from footprint position and street views; hidden elevations and exact dimensions not confirmed",
+      "references": ["north--008","north-+000","gate-oblique-west"]
+    },
+    {
+      "sourceId": "a930d2c8-fd6e-41f2-a47f-e28cbc5da275",
+      "label": "北门东侧临街楼",
+      "height": 12.3,
+      "floors": 3,
+      "frontStyle": "classrooms",
+      "windowPitch": 3.2,
+      "appearance": "Pale wall, horizontal grey bands, regular white-framed classroom windows; ground floor partly obscured by vegetation",
+      "basis": "estimated association and floor count from partially obscured street views; no room-use claim",
+      "references": ["north-+000","north-+008","north-+015"]
+    }
+  ],
+  "planting": {
+    "basis": "estimated: broadleaf trees are visible in the cached street photographs; positions, heights and species are not surveyed",
+    "model": "existing non-flowering banyan mesh used only as a green broadleaf approximation, not a species identification",
+    "references": ["north--008", "north-+000", "north-+015"],
+    "bands": [
+      {"from": -174, "to": -24, "offset": -8, "spacing": 12},
+      {"from": 24, "to": 184, "offset": -8, "spacing": 12}
+    ],
+    "scaleRange": [0.78, 0.94],
+    "gateClearance": 20
+  },
+  "observations": [
+    {"kind":"entrance","basis":"reported","source":"Baidu place API entrance POI","note":"North entrance, distinct from northeast entrance; POI is not an as-built survey"},
+    {"kind":"facade","basis":"estimated","source":"Baidu official panorama/v2","note":"Model colors matched by visual observation; exposure and capture dates unknown"},
+    {"kind":"fence","basis":"estimated","source":"Baidu official panorama/v2","note":"North-facing roadside frontage only; end positions extrapolated along the source road, not the complete campus boundary"}
+  ],
+  "limitations": ["Historical imagery; capture dates unknown", "No measured heights or surveyed fence vertices", "Two footprint-to-photo associations remain estimates", "Campus interior, remaining elevations and northeast entrance not reconstructed in this pass", "Textures are independently authored surface patterns, not photographs or an automatic Texture2LoD3 reconstruction"]
+}

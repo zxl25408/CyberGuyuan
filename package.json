@@ -22,7 +22,8 @@
     "city:rebuild": "npm run city:prepare && npm run city:infill && npm run city:glb && npm run city:navigation",
     "city:smoke": "node scripts/guyuan-smoke.mjs",
     "city:catalog": "node scripts/sync-guyuan-catalog.mjs",
-    "city:navigation": "node scripts/build-navigation.mjs"
+    "city:navigation": "node scripts/build-navigation.mjs",
+    "city:xueyuan": "node scripts/build_xueyuan.mjs && node scripts/build_city_glb.mjs --geometry-only"
   },
   "dependencies": {
     "@babylonjs/core": "8.56.2",
@@ -32,6 +33,7 @@
     "@gltf-transform/core": "^4.5.0",
     "@gltf-transform/extensions": "^4.5.0",
     "@gltf-transform/functions": "^4.5.0",
+    "earcut": "3.0.2",
     "meshoptimizer": "^1.2.0",
     "playwright": "^1.55.0",
     "typescript": "^5.9.0",

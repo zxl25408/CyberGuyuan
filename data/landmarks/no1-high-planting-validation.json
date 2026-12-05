@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-05",
+  "baselineCommit": "fc959e87fb2bbe9a66d9209cc061b39f27940d75",
+  "scope": "27 estimated broadleaf trees along the north frontage; existing gate, facade meshes and collisions retained",
+  "unitTests": {
+    "fullSuite": {
+      "total": 234,
+      "passed": 217,
+      "failed": 0,
+      "skippedArchivedRegion": 17
+    },
+    "afterFinalTreeModelSelection": {
+      "targetedTests": 7,
+      "passed": 7,
+      "failed": 0
+    }
+  },
+  "productionBuild": "passed TypeScript and Vite after final tree model selection; existing large bundle warning",
+  "browser": {
+    "materials": [
+      {
+        "name": "xueyuan-school-wall",
+        "textures": [
+          {
+            "url": "data:/city/textures/no1-high/tile-albedo.png",
+            "ready": true
+          },
+          {
+            "url": "data:/city/textures/no1-high/tile-orm.png",
+            "ready": true
+          },
+          {
+            "url": "data:/city/textures/no1-high/tile-orm.png",
+            "ready": true
+          },
+          {
+            "url": "data:/city/textures/no1-high/tile-normal.png",
+            "ready": true
+          }
+        ]
+      },
+      {
+        "name": "xueyuan-school-stone",
+        "textures": []
+      },
+      {
+        "name": "xueyuan-school-glass",
+        "textures": []
+      },
+      {
+        "name": "xueyuan-school-frame",
+        "textures": []
+      },
+      {
+        "name": "xueyuan-school-band",
+        "textures": []
+      },
+      {
+        "name": "xueyuan-school-glass-alt",
+        "textures": []
+      },
+      {
+        "name": "xueyuan-school-paving",
+        "textures": [
+          {
+            "url": "data:/city/textures/no1-high/paving-albedo.png",
+            "ready": true
+          },
+          {
+            "url": "data:/city/textures/no1-high/paving-orm.png",
+            "ready": true
+          },
+          {
+            "url": "data:/city/textures/no1-high/paving-orm.png",
+            "ready": true
+          },
+          {
+            "url": "data:/city/textures/no1-high/paving-normal.png",
+            "ready": true
+          }
+        ]
+      },
+      {
+        "name": "xueyuan-school-rail",
+        "textures": []
+      },
+      {
+        "name": "xueyuan-school-hedge",
+        "textures": []
+      }
+    ],
+    "planting": {
+      "generated": 27,
+      "visible": {
+        "near": 21,
+        "far": 6
+      }
+    },
+    "viewSide": -75.81387601924905,
+    "drive": {
+      "x": -625.0219681020949,
+      "z": 2049.097014429169,
+      "distance": 28.487650997758426,
+      "blocked": false
+    },
+    "fenceStop": {
+      "insideDistance": -2.8251976103157066,
+      "position": [
+        -603.5261666660623,
+        2073.8994832313692
+      ]
+    },
+    "errors": [],
+    "consoleErrors": [
+      "BJS - [17:44:08]: You're trying to reuse a post process not defined as reusable.",
+      "BJS - [17:44:08]: You're trying to reuse a post process not defined as reusable.",
+      "BJS - [17:44:08]: You're trying to reuse a post process not defined as reusable.",
+      "BJS - [17:44:08]: You're trying to reuse a post process not defined as reusable.",
+      "BJS - [17:44:08]: You're trying to reuse a post process not defined as reusable."
+    ],
+    "scope": "north gate passage, physical fence stop, texture loading, fixed planting, four views; no full-route autopilot certification"
+  },
+  "assets": {
+    "wholeDetailBytes": 14066280,
+    "wholeDetailTriangles": 183827,
+    "wholeDetailMeshes": 130,
+    "newModelFiles": 0,
+    "newTextureFiles": 0,
+    "newPlantingInstances": 27,
+    "treeModel": "existing banyan/banyan-lod used as a green broadleaf proxy; no species identification",
+    "maximumAll27NearTreeTriangles": 71388,
+    "note": "Reuses the existing global 48 near / 220 far / 1200 aerial caps; no long-run FPS benchmark"
+  },
+  "visualReview": {
+    "reviewed": [
+      "north-gate",
+      "frontage-aerial",
+      "through-gate"
+    ],
+    "outcome": "Green crowns present on both sides, gate sightline and drive path open; exact positions, size and species remain estimates."
+  },
+  "hashes": {
+    "data/landmarks/no1-high-frontage.json": "d18a9f3b9b3151af81d2e596c08c0ed4dbbdcba5e53e1ab3c3eb030062e5ff16",
+    "data/landmarks/no1-high-evidence.json": "3d9d10a76fd72c3810b5c672c28171a8934620c71adf57a6de56602336242526",
+    "public/city/landmark-detail.json": "7cb32ec9cd816585789763a0b7b93b60d7f4c6cb1fb9c473701725e87c92a45a",
+    "public/city/landmark-detail.glb": "ec4fe440a90d4b411756324dfe245eb418789937e0453375287f0f1159a5abcb",
+    "scripts/lib/school-frontage.mjs": "8bc49265699ab9c6b7a006addacbfa370c26665aea722cdcdae8b2061ac14104",
+    "scripts/school-frontage-smoke.mjs": "31d76899f85485de2737190be64e886ae970e76a0a135d338d6768a784d3a3a7",
+    "src/city-landscape.ts": "6f6c0ba27af4037ee6d50709b0322719b9ae269792871c3e149915dcbd2b24cc",
+    "src/city-world.ts": "8d615b0261ce47b19b854cfbcc62950152d0d02604cd3c5114553a7255f20b73",
+    "src/landmark-details.ts": "7bc02c3248ce3d45ce34119e937ff210917be8c2d34816ba892d42bdf481f46e",
+    "tests/school-planting.test.ts": "4bda77c957c6f8ea642d79a7507ba29c26ec0f5c2e6677239e4bfd9b2b6031d2"
+  },
+  "captureHashes": {
+    "north-gate.png": "915d3cb1a608c50dd078fe3ff0fe8b5ad15ddecfd9e8b2b6a15041dae4a84903",
+    "west-facade.png": "7b011a7ed56fa132f22be924d0fcf1c35039ff05c1019a79dd5031a284530540",
+    "east-facade.png": "44e1115969a386a54be8a4f5cd93975ef9c596bde15118203d165b5a637d372c",
+    "frontage-aerial.png": "ab91f03ffe2828d81196ec1d42034702518185888fc832a55c67e2eee53db597",
+    "through-gate.png": "59b772727c65088ac7eb2a56fb3e6f311b531b4d7bd3e378347f61ab99d87efa",
+    "fence-stop.png": "6a8c02ef366ea1181f5d36ad9c3d32dc027dfa6a2823ab9acadc21481a2ebb29"
+  },
+  "agentWorkflow": {
+    "research": "bounded text-packet classification completed via Claude Code; first direct WebFetch stopped at budget threshold",
+    "implementation": "Claude Code returned a read-only candidate patch for two files; main agent reviewed, integrated and corrected tree appearance",
+    "sourceImages": "local-only; no original pixels, credentials or raw sessions published"
+  },
+  "limitations": [
+    "Street-view capture dates unknown; tree species, positions and dimensions estimated.",
+    "New school photos show a different stone entrance; its exact location remains unverified.",
+    "Campus interior and remaining facades not reconstructed in this increment.",
+    "Existing five Babylon post-process warnings remain; no new page errors.",
+    "No full-route autopilot or long-run performance certification."
+  ]
+}

@@ -1,4 +1,4 @@
-import type {CityData,Landmark,V2} from './city-types.ts';
+import type {CityBarrier,CityData,Landmark,V2} from './city-types.ts';
 
 export type DetailLandmark=Landmark & {
  photoDistance?:number;photoTargetHeight?:number;photoElevation?:number;photoAngle?:number;
@@ -10,6 +10,13 @@ export type LandmarkDetailManifest={
  schemaVersion:1;asset:string;replacedMeshPrefixes:string[];baseBuildingIds:string[];
  landmarks:DetailLandmark[];collisionFootprints:{id:string;rings:V2[][]}[];
  terrain:{url:string};
+ roadWidths?:{id:string;width:number}[];
+ spawn?:CityData['spawn'];
+ barriers?:CityBarrier[];
+ schoolFrontage?:{id:string;gate:{center:V2;tangent:V2;opening:number;arrival:V2;name:string};
+  view:{focus:[number,number,number];distance:number;angle:number;elevation:number};
+  vegetationExclusions:V2[][];limitations:string[];
+  planting?:{trees:[number,number,number,number,number][];basis:string;references:string[]}};
 };
 
 /** Returns the exact same triangulated height as the exported terrain surface.
@@ -36,17 +43,21 @@ export async function loadLandmarkDetails(data:CityData):Promise<{
  const manifest=await response.json() as LandmarkDetailManifest;
  if(manifest.schemaVersion!==1||!manifest.asset||!Array.isArray(manifest.landmarks))throw new Error('重点地标清单格式不受支持');
  const demResponse=await fetch(manifest.terrain.url);
- if(!demResponse.ok)throw new Error('莲花山高程加载失败');
+ if(!demResponse.ok)throw new Error('重点区域地面基准加载失败');
  const terrain=await demResponse.json() as TerrainDetail,grid=terrain.grid;
  if(terrain.schemaVersion!==1||!grid||grid.columns<2||grid.rows<2||grid.dx<=0||grid.dz<=0||
-    grid.heights.length!==grid.columns*grid.rows||!grid.heights.every(Number.isFinite))throw new Error('莲花山高程网格无效');
+    grid.heights.length!==grid.columns*grid.rows||!grid.heights.every(Number.isFinite))throw new Error('重点区域地面网格无效');
  const replaced=new Set(manifest.baseBuildingIds);
  data.buildings=data.buildings.filter(b=>!replaced.has((b as typeof b&{id?:string}).id??''));
  for(const footprint of manifest.collisionFootprints)data.buildings.push({...footprint,height:1,style:'landmark-detail'});
+ data.barriers=[...(data.barriers??[]),...(manifest.barriers??[])];
+ for(const change of manifest.roadWidths??[]){const road=data.roads.find(r=>r.id===change.id);if(road&&Number.isFinite(change.width)&&change.width>=3&&change.width<=30)road.width=change.width;}
+ if(manifest.spawn)data.spawn={...manifest.spawn};
  for(const landmark of manifest.landmarks){
   const index=data.landmarks.findIndex(m=>m.id===landmark.id);
   if(index>=0)data.landmarks[index]={...data.landmarks[index],...landmark};else data.landmarks.push(landmark);
  }
  data.meta.counts.landmarks=data.landmarks.length;
+ data.meta.counts.buildings=data.buildings.length;
  return {manifest,terrain,heightAt:(x,z)=>terrainHeight(grid,x,z)};
 }

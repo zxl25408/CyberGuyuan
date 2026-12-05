@@ -1,0 +1,308 @@
+{
+  "date": "2026-12-04",
+  "source": "Baidu Maps official panorama/v2 and place API",
+  "endpoint": "https://api.map.baidu.com/panorama/v2",
+  "use": "local visual reference only; no reference pixels embedded in distributed textures",
+  "requestedCoordinatesAreNotMeasuredCameraPositions": true,
+  "samples": [
+    {
+      "id": "north--015",
+      "bd09": [
+        106.275323,
+        36.043996
+      ],
+      "local": [
+        -764.71,
+        2054.04
+      ],
+      "heading": 180,
+      "fov": 100,
+      "width": 1024,
+      "height": 512,
+      "cameraPosition": "requested coordinate; panorama camera may be snapped",
+      "captureDate": null,
+      "status": "image",
+      "sha256": "b4529005f12dbfeccb1e1f5bcb4bb0a71f6904823aecceec6b715273f73e0ede"
+    },
+    {
+      "id": "north--008",
+      "bd09": [
+        106.276023,
+        36.044021199999996
+      ],
+      "local": [
+        -701.61,
+        2056.2
+      ],
+      "heading": 180,
+      "fov": 100,
+      "width": 1024,
+      "height": 512,
+      "cameraPosition": "requested coordinate; panorama camera may be snapped",
+      "captureDate": null,
+      "status": "image",
+      "sha256": "5a1f737bb5d4974732830ded2cfe91f3966fe2cdcc78fa99ceed72d1d6500543"
+    },
+    {
+      "id": "north-+000",
+      "bd09": [
+        106.276823,
+        36.04405
+      ],
+      "local": [
+        -629.49,
+        2058.61
+      ],
+      "heading": 180,
+      "fov": 100,
+      "width": 1024,
+      "height": 512,
+      "cameraPosition": "requested coordinate; panorama camera may be snapped",
+      "captureDate": null,
+      "status": "image",
+      "sha256": "651b70cf946a5c988186bc4814ea5338f7c715778d8eeb6eb7b3f7d019ffa8cd"
+    },
+    {
+      "id": "north-+008",
+      "bd09": [
+        106.27762299999999,
+        36.0440788
+      ],
+      "local": [
+        -557.35,
+        2060.97
+      ],
+      "heading": 180,
+      "fov": 100,
+      "width": 1024,
+      "height": 512,
+      "cameraPosition": "requested coordinate; panorama camera may be snapped",
+      "captureDate": null,
+      "status": "image",
+      "sha256": "e5ff8300ca55e0f82ea8d8eaccbc4b1e3a29acdd61abf9869725a9942ea52b65"
+    },
+    {
+      "id": "north-+015",
+      "bd09": [
+        106.27832299999999,
+        36.044104
+      ],
+      "local": [
+        -494.23,
+        2062.99
+      ],
+      "heading": 180,
+      "fov": 100,
+      "width": 1024,
+      "height": 512,
+      "cameraPosition": "requested coordinate; panorama camera may be snapped",
+      "captureDate": null,
+      "status": "image",
+      "sha256": "cd4410b6f513eeca046f13e5b19d2e418eabd7841f743825d4ddd742c8056617"
+    },
+    {
+      "id": "north-+024",
+      "bd09": [
+        106.27922299999999,
+        36.0441364
+      ],
+      "local": [
+        -413.05,
+        2065.52
+      ],
+      "heading": 180,
+      "fov": 100,
+      "width": 1024,
+      "height": 512,
+      "cameraPosition": "requested coordinate; panorama camera may be snapped",
+      "captureDate": null,
+      "status": "image",
+      "sha256": "02aa3ec084357e9718bee27db415402b453716f1e5f049109ae572838df4f2c6"
+    },
+    {
+      "id": "north-+031",
+      "bd09": [
+        106.279923,
+        36.044161599999995
+      ],
+      "local": [
+        -349.9,
+        2067.45
+      ],
+      "heading": 180,
+      "fov": 100,
+      "width": 1024,
+      "height": 512,
+      "cameraPosition": "requested coordinate; panorama camera may be snapped",
+      "captureDate": null,
+      "status": "image",
+      "sha256": "0d7db03b7fab3f023cb93b54d920c44e6ea74991741b4ecea52317390fd9f11f"
+    },
+    {
+      "id": "gate-oblique-west",
+      "bd09": [
+        106.2763,
+        36.04403
+      ],
+      "local": [
+        -676.64,
+        2056.91
+      ],
+      "heading": 145,
+      "fov": 90,
+      "width": 1024,
+      "height": 512,
+      "cameraPosition": "requested coordinate; panorama camera may be snapped",
+      "captureDate": null,
+      "status": "image",
+      "sha256": "02f364509b85ce3ea77a0ab32b0fa1dcbde001155bb2843315a5b41d21b7e0e1"
+    },
+    {
+      "id": "gate-oblique-east",
+      "bd09": [
+        106.2774,
+        36.04407
+      ],
+      "local": [
+        -577.46,
+        2060.23
+      ],
+      "heading": 220,
+      "fov": 90,
+      "width": 1024,
+      "height": 512,
+      "cameraPosition": "requested coordinate; panorama camera may be snapped",
+      "captureDate": null,
+      "status": "image",
+      "sha256": "58d4b9c90d15210262caaf9aad42675cab67bcac893613c025eac2700395f909"
+    }
+  ],
+  "entrances": [
+    {
+      "name": "宁夏固原第一中学-北门",
+      "location": {
+        "lat": 36.04404978526015,
+        "lng": 106.27682302588322
+      },
+      "address": "宁夏回族自治区固原市原州区北塬街道北京路宁夏固原第一中学北门",
+      "province": "宁夏回族自治区",
+      "city": "固原市",
+      "area": "原州区",
+      "town": "官厅镇",
+      "town_code": 640402103,
+      "street_id": "acf4c40b4cd1d1612cfaa74e",
+      "detail": 1,
+      "uid": "acf4c40b4cd1d1612cfaa74e",
+      "status": "",
+      "detail_info": {
+        "navi_location": {
+          "lat": 36.044091369426006,
+          "lng": 106.27680396640945
+        },
+        "type": "life",
+        "detail_url": "http://api.map.baidu.com/place/detail?uid=acf4c40b4cd1d1612cfaa74e&output=html&source=placeapi_v3",
+        "poi_status": "内部通道"
+      }
+    },
+    {
+      "name": "宁夏固原第一中学-东北门",
+      "location": {
+        "lat": 36.04417352097261,
+        "lng": 106.28001389688521
+      },
+      "address": "宁夏回族自治区固原市原州区北新路北段北新街清真寺向北200米",
+      "province": "宁夏回族自治区",
+      "city": "固原市",
+      "area": "原州区",
+      "town": "官厅镇",
+      "town_code": 640402103,
+      "detail": 1,
+      "uid": "bb45f3db11d536cf7f29bd59",
+      "status": "",
+      "detail_info": {
+        "navi_location": {
+          "lat": 36.04426941837864,
+          "lng": 106.28020591011915
+        },
+        "type": "life",
+        "detail_url": "http://api.map.baidu.com/place/detail?uid=bb45f3db11d536cf7f29bd59&output=html&source=placeapi_v3",
+        "poi_status": "无法通行"
+      }
+    }
+  ],
+  "review": {
+    "northGate": "Pale piers, light metal vertical bars, low masonry base. No overhead entrance sign or arch visible in the surveyed north-gate views.",
+    "westFacade": "Large dark glazed plane with slender light mullions, off-white frame/parapet and grey horizontal stripe.",
+    "eastFacade": "Off-white wall with rows of light window frames and horizontal bands; ground level obscured by trees.",
+    "excludedView": "north-+031 is a side-street view with purple-grey buildings; not assigned to the two north-frontage footprints.",
+    "uncertainty": "Historical capture dates unknown; sampled panorama may snap away from the requested location. Footprint/photo association, floor count, dimensions and unseen sides are estimates.",
+    "planting": "Broadleaf trees and low clipped hedges are visible in north--008, north-+000 and north-+015. Registered green broadleaf instances approximate the planted verge; species, individual positions and sizes are not measured."
+  },
+  "supplementaryReview": {
+    "reviewedAt": "2026-12-05",
+    "scope": "fixed north-frontage planting; candidate school imagery screened for later entrance identification",
+    "sources": [
+      {
+        "id": "ccnu-internship-2025",
+        "url": "https://sfl.ccnu.edu.cn/info/1358/14731.htm",
+        "publisher": "Central China Normal University, School of Foreign Languages",
+        "publishedAt": "2025-10-20 17:44",
+        "captureDate": null,
+        "retrievedImages": 8,
+        "reviewedImages": [
+          {
+            "id": "ccnu-00",
+            "sha256": "002ef2e5586c5a774090230d47d643d361390c445d6b4fc0fcb5ff367c9388b4",
+            "dimensions": [
+              606,
+              455
+            ]
+          },
+          {
+            "id": "ccnu-01",
+            "sha256": "0a84a9c04a1dc603a11626ab9581fa8ce8800471a7833cf4537ba63d711a408d",
+            "dimensions": [
+              606,
+              455
+            ]
+          },
+          {
+            "id": "ccnu-05",
+            "sha256": "5873b107f44f980ab88cc174a29c17dbdc46896fe97222fd34894cbb3ececf10",
+            "dimensions": [
+              578,
+              433
+            ]
+          },
+          {
+            "id": "ccnu-07",
+            "sha256": "cfabe72444877fe808d97333f3011ae650264dba575d663392fc541e5f6d3a47",
+            "dimensions": [
+              433,
+              578
+            ]
+          }
+        ],
+        "observations": "Images 00/01 show a large stone-clad entrance with a grey pitched roof, unlike the surveyed metal north gate. Image 05 shows a sports event; 07 includes red-brown and pale campus buildings. Exact entrance/footprint associations are unverified.",
+        "use": "deferred visual reference, not used to replace the north gate or distributed as textures"
+      },
+      {
+        "id": "baidu-school-poi-cover",
+        "url": "https://poi-pic.cdn.bcebos.com/0997ec698ff442aa770595ff34a7749a.jpg",
+        "captureDate": null,
+        "sha256": "a72d3e7bc7fbf55ee94b95ed83f77e8edbaaa2d8e5e23ee0da521e28693ddebe",
+        "dimensions": [
+          460,
+          230
+        ],
+        "observations": "Stone entrance cover reused by multiple entrance POIs. Not proof of the photographed entrance location.",
+        "use": "deferred entrance-identification reference"
+      }
+    ],
+    "thisPass": [
+      "Reuse the three cached street views for presence and approximate distribution of trees and hedges.",
+      "Keep unknown photograph dates and estimated species/positions explicit.",
+      "Do not replace the north metal gate with the unlocated stone entrance."
+    ]
+  }
+}
